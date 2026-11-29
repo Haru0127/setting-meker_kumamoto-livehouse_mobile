@@ -252,4 +252,6 @@ function savePNG() {
 
 loadVenueImages(currentVenueId);
 applyBgSize(true);
+loadVenueImages(currentVenueId);
+applyBgSize(true);
 
