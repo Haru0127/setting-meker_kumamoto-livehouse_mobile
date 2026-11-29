@@ -1,0 +1,23 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+body { background: #18181b; color: #fff; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+header, .bar { background: #27272a; padding: 6px 8px; display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid #3f3f46; flex-shrink: 0; scrollbar-width: none; }
+.bar { background: #202024; }
+header::-webkit-scrollbar, .bar::-webkit-scrollbar, footer::-webkit-scrollbar { display: none; }
+button { background: #3f3f46; color: #fff; border: 1px solid #52525b; padding: 7px 10px; border-radius: 6px; font-size: 12px; white-space: nowrap; flex-shrink: 0; cursor: pointer; touch-action: manipulation; }
+button.blue { background: #3b82f6; border-color: #3b82f6; font-weight: bold; }
+button.green { background: #10b981; border-color: #10b981; font-weight: bold; }
+button.red { background: #ef4444; border-color: #ef4444; }
+button.active { background: #f59e0b; color: #000; font-weight: bold; }
+input[type="file"] { display: none; }
+
+.main { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #121214; display: flex; padding: 12px; }
+.canvas-box { margin: auto; box-shadow: 0 4px 20px rgba(0,0,0,0.6); background: #fff; line-height: 0; }
+canvas { background: #fff; display: block; }
+
+footer { background: #27272a; padding: 6px 8px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #3f3f46; flex-shrink: 0; gap: 6px; overflow-x: auto; }
+@media print {
+  header, .bar, footer { display: none !important; }
+  body, .main { background: #fff; padding: 0; overflow: visible; height: auto; display: block; }
+  .canvas-box { box-shadow: none; margin: 0; }
+  canvas { width: 100% !important; height: auto !important; }
+}
