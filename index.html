@@ -4,9 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>PA表 & セッティング図メーカー</title>
-  <link rel="stylesheet" href="style.css?v=41">
+  <link rel="stylesheet" href="style.css?v=43">
 </head>
 <body>
+
+<div id="textModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:999;justify-content:center;align-items:center;padding:16px;">
+  <div style="background:#27272a;border:1px solid #3f3f46;border-radius:10px;padding:16px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:12px;">
+    <div style="font-weight:bold;font-size:14px;">文字の入力・編集（Enterで改行）</div>
+    <textarea id="modalTextArea" rows="4" style="width:100%;background:#18181b;color:#fff;border:1px solid #52525b;border-radius:6px;padding:10px;font-size:16px;resize:vertical;" placeholder="例：1ch Vo (SM58)&#10;ファンタム電源(+48V)希望"></textarea>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button onclick="closeTextModal()">キャンセル</button>
+      <button class="blue" onclick="submitTextModal()">決定</button>
+    </div>
+  </div>
+</div>
 
 <header>
   <select id="venueSelect" onchange="changeVenue(this.value)" style="background:#3f3f46;color:#fff;border:1px solid #52525b;padding:6px 8px;border-radius:6px;font-size:12px;font-weight:bold;flex-shrink:0;"></select>
@@ -64,6 +75,11 @@
     <button onclick="resetAll()">🔄リセット</button>
   </div>
 </footer>
+
+<script src="app.js?v=43"></script>
+</body>
+</html>
+
 
 <script src="app.js?v=41"></script>
 </body>
