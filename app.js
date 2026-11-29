@@ -168,8 +168,44 @@ window.addEventListener('mousemove', e => {
 window.addEventListener('mouseup', () => { dragging = false; curPath = null; });
 window.addEventListener('touchend', () => { dragging = false; curPath = null; });
 
-function addText() { const t = prompt('入力文字（改行は \\n ）:', '1ch Vo'); if (t) { pages[pg].items.push({ type: 'text', text: t.replace(/\\n/g, '\n'), x: 200, y: 200, size: 16, angle: 0, color: '#000' }); selIdx = pages[pg].items.length - 1; draw(); } }
-function editSelText() { if (selIdx >= 0 && pages[pg].items[selIdx].text) { const t = prompt('文字を修正:', pages[pg].items[selIdx].text); if (t !== null) { pages[pg].items[selIdx].text = t; draw(); } } }
+let isEditingText = false;
+
+function addText() {
+  isEditingText = false;
+  const ta = document.getElementById('modalTextArea');
+  ta.value = '';
+  document.getElementById('textModal').style.display = 'flex';
+  setTimeout(() => ta.focus(), 50);
+}
+
+function editSelText() {
+  if (selIdx >= 0 && pages[pg].items[selIdx].type === 'text') {
+    isEditingText = true;
+    const ta = document.getElementById('modalTextArea');
+    ta.value = pages[pg].items[selIdx].text;
+    document.getElementById('textModal').style.display = 'flex';
+    setTimeout(() => ta.focus(), 50);
+  }
+}
+
+function closeTextModal() {
+  document.getElementById('textModal').style.display = 'none';
+}
+
+function submitTextModal() {
+  const val = document.getElementById('modalTextArea').value;
+  if (val.trim() !== '') {
+    if (isEditingText && selIdx >= 0) {
+      pages[pg].items[selIdx].text = val;
+    } else {
+      pages[pg].items.push({ type: 'text', text: val, x: 200, y: 200, size: 16, angle: 0, color: '#000' });
+      selIdx = pages[pg].items.length - 1;
+    }
+    draw();
+  }
+  closeTextModal();
+}
+
 function setSelColor(col) { if (selIdx >= 0 && pages[pg].items[selIdx].type === 'text') { pages[pg].items[selIdx].color = col; draw(); } }
 function addMic() { pages[pg].items.push({ type: 'mic', x: 350, y: 300, size: 22, angle: 0 }); selIdx = pages[pg].items.length - 1; draw(); }
 function addStamp(text, color) { pages[pg].items.push({ type: 'stamp', text, color, x: 350, y: 300, size: 16, angle: 0 }); selIdx = pages[pg].items.length - 1; draw(); }
