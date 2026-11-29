@@ -253,6 +253,3 @@ function savePNG() {
 loadVenueImages(currentVenueId);
 applyBgSize(true);
 
-  draw();
-  alert('作成例を読み込みました！「1: セッティング図」と「2: PA表」を切り替えて確認・編集できます。');
-}
